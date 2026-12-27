@@ -6,7 +6,7 @@ applyTo: "Firmware/**"
 The firmware source code is located in the `Firmware/` directory and is split into separate subdirectories depending on the device architecture used.
 
 ### ATmega328P MCU-based devices
-The firmware source code is located in the `Firmware/ATmega328P-based/` directory and is responsible for:
+The firmware source code is located in the `Firmware/` directory (_the `wspr-beacon-*` sketch subdirectories_) and is responsible for:
 - Generating a user-predefined WSPR message based on the amateur radio callsign and the transmit power in dBm, for subsequent transmission on a predefined frequency.
 - Calculating the QTH locator used when forming the WSPR message using data received from the onboard GPS module.
 - Synchronizing the transmission timing of WSPR messages using data received from the onboard GPS module.

@@ -4,13 +4,15 @@ on:
   push:
     branches: [ "**" ]
     paths:
-      - 'Firmware/ATmega328P-based/**/*.ino'
-      - 'Firmware/ATmega328P-based/**/*.yml'
+      - 'Firmware/*/*.ino'
+      - 'Firmware/*/sketch.yml'
+      - '.github/workflows/firmware-build.yml'
   pull_request:
     branches: [ "**" ]
     paths:
-      - 'Firmware/ATmega328P-based/**/*.ino'
-      - 'Firmware/ATmega328P-based/**/*.yml'
+      - 'Firmware/*/*.ino'
+      - 'Firmware/*/sketch.yml'
+      - '.github/workflows/firmware-build.yml'
   schedule:
     - cron: '0 0 1 * *'
   workflow_dispatch:
@@ -32,12 +34,22 @@ jobs:
 
       - name: Firmware build
         run: |
-          for d in Firmware/ATmega328P-based/*/; do
+          shopt -s nullglob
+          found=0
+          for d in Firmware/*/; do
+            # Only directories holding a .ino file are sketches.
+            sketches=("$d"*.ino)
+            (( ${#sketches[@]} )) || continue
+            found=1
             echo "Compiling $d"
             arduino-cli compile \
               --export-binaries \
               "$d"
           done
+          if (( ! found )); then
+            echo "::error::No sketch directories found under Firmware/"
+            exit 1
+          fi
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
