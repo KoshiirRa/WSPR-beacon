@@ -45,7 +45,7 @@ You are welcome to submit feature requests through [GitHub Issues](https://githu
 
 ## Setting up the development environment
 - **BEACON.App:** For instructions on setting up the development environment, installing dependencies, building the application, and running tests, refer to the [BEACON.App README](./App/README.md).
-- **ATmega328P firmware:** For instructions on building the firmware, refer to the [ATmega328P firmware README](./Firmware/ATmega328P-based/README.md).
+- **ATmega328P firmware:** For instructions on building the firmware, refer to the [ATmega328P firmware README](./Firmware/README.md).
 
 > [!IMPORTANT]
 > The ESP32-C3 firmware is proprietary and its source code is not publicly available. Code contributions to the ESP32-C3 firmware are not accepted. However, you are welcome to submit feature requests and bug reports through [GitHub Issues](https://github.com/IgrikXD/WSPR-beacon/issues).
